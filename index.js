@@ -1,5 +1,7 @@
 const express = require('express');
 const cors = require('cors');
+const sanitizeHtml = require('sanitize-html');
+
 
 const app = express();
 
@@ -27,5 +29,17 @@ app.get('/', (req, res) => {
     });
   }
 });
+
+app.get('/search', function(req, res) {
+    var searchTerm = req.query.q;
+    res.send('You searched for: ' + searchTerm);
+});
+
+app.get('/secureSearch', function(req, res) {
+    const searchTerm = req.query.q;
+    const sanitizedSearchTerm = sanitizeHtml(searchTerm);
+    res.send('You searched for: ' + sanitizedSearchTerm);
+});
+
 
 app.listen(3001);
