@@ -24,7 +24,11 @@ app.get('/', (req, res) => {
   } else {
     res.send({
       query: {
-        search: [],
+        search: [
+          {
+            snippet: `No results found for '${req.query.srsearch}'. Try searching with a more popular keyword, for example: TV.`
+          },
+        ],
       },
     });
   }
