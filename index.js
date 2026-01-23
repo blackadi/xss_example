@@ -9,7 +9,7 @@ app.use(express.static('public'));
 app.use(cors());
 
 app.get('/', (req, res) => {
-  if (req.query.srsearch === 't') {
+  if (req.query.srsearch.toLowerCase() === 't') {
     res.send({
       query: {
         search: [
